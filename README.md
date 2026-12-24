@@ -21,7 +21,7 @@ sudo ~/apps/masterchef-natalizio/deploy/installa.sh
 
 Lo script avvia il sito con il tuo utente e lo aggiunge in fondo a `/etc/caddy/Caddyfile`, senza toccare gli altri. Prima ne salva una copia in `Caddyfile.prima-di-masterchef-natalizio`; se Caddy rifiuta la modifica, la annulla.
 
-Dominio, PIN e porta (8018) sono in `.env`. Dopo aver cambiato il PIN: `sudo systemctl restart masterchef-natalizio`.
+Dominio, PIN e porta (8019) sono in `.env`. Dopo aver cambiato il PIN: `sudo systemctl restart masterchef-natalizio`.
 
 Per aggiornare: `cd ~/apps/masterchef-natalizio && git pull && sudo ./deploy/aggiorna.sh`. Database e chiave segreta stanno in `data/`.
 
