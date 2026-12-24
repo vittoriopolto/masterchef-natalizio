@@ -1,0 +1,37 @@
+{% extends "voti/base.html" %}
+{% block title %}Risultati · Masterchef natalizio{% endblock %}
+{% block body %}
+<main class="page">
+  <header><h1>Risultati</h1><a class="btn" href="{% url 'home' %}">Vai ai voti</a></header>
+  <div id="live">
+  {% for course, dishes in menu %}{% if dishes %}
+  <section class="sheet">
+    <h2>{{ course.label }}</h2>
+    <ul class="list results">
+      {% for d in dishes %}
+      <li><strong>{{ d.name }}</strong>
+        {% if d.average %}
+        <span class="avg">{{ d.average|floatformat:"-2" }}<small>media</small></span>
+        <p class="given" aria-label="Voti">{% for v in d.votes.all %}<b>{{ v.score }}</b>{% endfor %}</p>
+        {% else %}<small>Nessun voto</small>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}{% endfor %}
+  {% if empty %}<section class="sheet"><h2>Il menu è vuoto</h2><p>I risultati compaiono qui quando ci sono i piatti e i primi voti.</p></section>{% endif %}
+  </div>
+</main>
+<script>
+// I voti arrivano mentre la pagina è aperta.
+setInterval(async () => {
+  if (document.hidden) return;
+  try {
+    const page = await (await fetch(location.href)).text();
+    const fresh = new DOMParser().parseFromString(page, "text/html").getElementById("live");
+    const live = document.getElementById("live");
+    if (fresh && fresh.innerHTML !== live.innerHTML) live.replaceWith(fresh);
+  } catch {}
+}, 4000);
+</script>
+{% endblock %}

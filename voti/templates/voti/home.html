@@ -1,0 +1,34 @@
+{% extends "voti/base.html" %}{% load static %}
+{% block body %}
+<main class="page" id="app" data-vote="{% url 'vote' %}" data-menu="{% for d in dishes %}{{ d.pk }}:{{ d.name }}|{% endfor %}">
+  <header class="top">
+    <h1>Masterchef natalizio</h1>
+    {% if dishes %}
+    <p class="count"><b><span id="voted">{{ voted }}</span>/{{ dishes|length }}</b><span>piatti votati</span></p>
+    <div class="pips" id="pips" aria-hidden="true">{% for d in dishes %}<i></i>{% endfor %}</div>
+    {% endif %}
+  </header>
+  <div class="who"><strong>{{ voter.name }}</strong><a href="{% url 'who' %}">Cambia nome</a></div>
+
+  {% for course, list in menu %}{% if list %}
+  <section class="sheet">
+    <h2>{{ course.label }}</h2>
+    {% for d in list %}
+    <fieldset class="dish" data-id="{{ d.pk }}" data-saved="{{ d.mine|default:0 }}">
+      <legend>{{ d.name }}</legend>
+      <div class="scores">
+        {% for n in scores %}<label><input type="radio" name="d{{ d.pk }}" value="{{ n }}" autocomplete="off" {% if d.mine == n %}checked{% endif %}><span>{{ n }}</span></label>{% endfor %}
+      </div>
+      <button type="button" class="clear" {% if not d.mine %}hidden{% endif %}>Togli il voto</button>
+      <p class="err" role="alert" hidden></p>
+    </fieldset>
+    {% endfor %}
+  </section>
+  {% endif %}{% endfor %}
+  {% if not dishes %}
+  <section class="sheet"><h2>Il menu sta arrivando</h2><p>I piatti da votare compaiono qui appena sono pronti.</p></section>
+  {% endif %}
+</main>
+{% csrf_token %}
+<script type="module" src="{% static 'voti/home.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="240" viewBox="0 0 240 240">
+<defs>
+<g id="fiocco" stroke="#e8a59a" stroke-width="3" stroke-linecap="round" fill="none"><g id="r"><path d="M0 0V-19M0-12l-6-5M0-12l6-5"/></g><use href="#r" transform="rotate(60)"/><use href="#r" transform="rotate(120)"/><use href="#r" transform="rotate(180)"/><use href="#r" transform="rotate(240)"/><use href="#r" transform="rotate(300)"/></g>
+<g id="abete"><path d="M0-25 12-8H6L17 8H8L20 23H-20L-8 8H-17L-6-8H-12Z" fill="#7d121b"/><path d="M-3 23h6v7h-6z" fill="#7d121b"/><circle cx="-4" cy="2" r="2.4" fill="#e3b04b"/><circle cx="5" cy="15" r="2.4" fill="#e3b04b"/><circle cx="1" cy="-12" r="2.2" fill="#e3b04b"/></g>
+<g id="pacco"><rect x="-16" y="-9" width="32" height="25" rx="2" fill="#7d121b"/><path d="M-3-9h6v25h-6zM-16 0h32v5h-32z" fill="#e8a59a"/><path d="M0-9C-14-9-13-23-6-21-1-20 0-9 0-9S1-20 6-21C13-23 14-9 0-9" fill="none" stroke="#e8a59a" stroke-width="3"/></g>
+<path id="stella" d="M0-9 2.4-2.4 9 0 2.4 2.4 0 9-2.4 2.4-9 0-2.4-2.4Z" fill="#e3b04b"/>
+</defs>
+<use href="#abete" transform="translate(42 46) rotate(-12)"/>
+<use href="#fiocco" transform="translate(122 38)"/>
+<use href="#pacco" transform="translate(198 56) rotate(14)"/>
+<use href="#fiocco" transform="translate(42 128) rotate(15) scale(.8)"/>
+<use href="#pacco" transform="translate(120 122) rotate(-10)"/>
+<use href="#abete" transform="translate(198 140) rotate(9)"/>
+<use href="#pacco" transform="translate(44 204) rotate(8) scale(.95)"/>
+<use href="#abete" transform="translate(122 202) rotate(-6) scale(.95)"/>
+<use href="#fiocco" transform="translate(198 212) rotate(8)"/>
+<use href="#stella" transform="translate(82 82)"/><use href="#stella" transform="translate(162 90) scale(.7)"/><use href="#stella" transform="translate(82 164) scale(.7)"/><use href="#stella" transform="translate(160 172)"/><use href="#stella" transform="translate(236 100) scale(.6)"/><use href="#stella" transform="translate(80 12) scale(.6)"/>
+</svg>

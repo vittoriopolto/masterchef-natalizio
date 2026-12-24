@@ -1,0 +1,6 @@
+{% for r in rows %}
+<div class="edit">
+  <input type="text" name="{{ prefix }}{{ r.pk }}" value="{{ r.name }}" maxlength="{{ limit }}" aria-label="{{ r.name }}" data-name="{{ r.name }}" data-given="{{ r.given }}" autocomplete="off">
+  <button type="button" aria-label="Togli {{ r.name }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+</div>
+{% endfor %}

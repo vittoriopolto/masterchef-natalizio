@@ -1,0 +1,45 @@
+{% extends "voti/base.html" %}
+{% block title %}Carica menu · Masterchef natalizio{% endblock %}
+{% block body %}
+<main class="page">
+  <header><h1>Carica menu</h1><a class="btn" href="{% url 'home' %}">Vai ai voti</a></header>
+  {% for m in messages %}<p class="msg {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+  <form method="post" id="menu">{% csrf_token %}
+    {% for course, dishes in menu %}
+    <section class="sheet">
+      <h2>{{ course.label }}</h2>
+      {% if forloop.first %}<p>Scrivi un piatto per riga. Se hai il menu già scritto incollalo qui intero, con i titoli Antipasti, Primi, Secondi e Dolci: si divide da solo.</p>{% endif %}
+      <div class="field">
+        {% include "voti/_rows.html" with rows=dishes prefix="dish-" limit=120 %}
+        <textarea name="new-{{ course.value }}" aria-label="Aggiungi {{ course.label|lower }}" placeholder="Aggiungi {{ course.label|lower }}, uno per riga"></textarea>
+      </div>
+    </section>
+    {% endfor %}
+    <section class="sheet">
+      <h2>Chi vota</h2>
+      <p>Facoltativo: chi non trova il suo nome può aggiungerlo da solo quando entra.</p>
+      <div class="field">
+        {% include "voti/_rows.html" with rows=voters prefix="voter-" limit=30 %}
+        <textarea name="new-voters" aria-label="Aggiungi nomi" placeholder="Aggiungi nomi, uno per riga" autocapitalize="words"></textarea>
+      </div>
+    </section>
+    <div class="actions"><button class="btn big">Salva</button></div>
+  </form>
+</main>
+<script>
+const form = document.getElementById("menu");
+form.addEventListener("click", (e) => {
+  const button = e.target.closest(".edit button");
+  if (!button) return;
+  const input = button.previousElementSibling;
+  if (input.dataset.given !== "0" && !confirm(`Togliere ${input.dataset.name}? Si perdono anche i voti.`)) return;
+  input.value = "";
+  button.parentElement.hidden = true;
+});
+form.addEventListener("submit", (e) => {
+  // Una riga svuotata a mano viene tolta: avvisa se porta via dei voti.
+  const lost = [...form.querySelectorAll(".edit:not([hidden]) input")].filter((i) => !i.value.trim() && i.dataset.given !== "0");
+  if (lost.length && !confirm(`Togliere ${lost.map((i) => i.dataset.name).join(", ")}? Si perdono anche i voti.`)) e.preventDefault();
+});
+</script>
+{% endblock %}

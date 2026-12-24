@@ -1,0 +1,22 @@
+{% extends "voti/base.html" %}
+{% block title %}Chi sei? · Masterchef natalizio{% endblock %}
+{% block body %}
+<main class="page">
+  <header><h1>Masterchef natalizio</h1></header>
+  {% if voters %}
+  <form class="sheet" method="post">{% csrf_token %}
+    <h2>Chi sei?</h2>
+    <div class="names">
+      {% for v in voters %}<button name="voter" value="{{ v.pk }}">{{ v.name }}{% if v.given %}<small>{{ v.given }} vot{{ v.given|pluralize:"o,i" }}</small>{% endif %}</button>{% endfor %}
+    </div>
+  </form>
+  {% endif %}
+  <form class="sheet" method="post">{% csrf_token %}
+    <h2>{% if voters %}Non ci sei?{% else %}Come ti chiami?{% endif %}</h2>
+    <div class="field"><label for="name">Il tuo nome</label>
+      <input type="text" id="name" name="name" maxlength="30" required autocomplete="given-name" autocapitalize="words" value="{{ name }}">
+      {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}</div>
+    <div class="actions"><button class="btn">Entra e vota</button></div>
+  </form>
+</main>
+{% endblock %}
