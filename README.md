@@ -8,6 +8,8 @@ I voti ai piatti del menu di Natale, da telefono e tablet. Stessa grafica di [Ri
 2. Ognuno apre il sito, inserisce il PIN, sceglie il suo nome (o lo aggiunge) e dà un voto da 1 a 10 a ogni piatto. I voti si salvano al tocco e si possono cambiare.
 3. `/risultati`: il menu con i voti ricevuti e la media di ogni piatto, in ordine di menu o dalla media più alta alla più bassa. Si aggiorna da solo.
 
+`/coro` apre il libretto dei canti in PDF. Il file non è nella repo: va copiato sul server in `data/coro.pdf`, e gli aggiornamenti non lo toccano.
+
 Correggere il nome di un piatto conserva i suoi voti; toglierlo li cancella. Chi ha il PIN può aprire anche `/carica_menu` e `/risultati`.
 
 ## Installazione sul VPS

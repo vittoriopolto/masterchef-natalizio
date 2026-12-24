@@ -1,7 +1,8 @@
+from django.conf import settings
 from django.contrib import messages
 from django.db import transaction
 from django.db.models import Avg, Count, Prefetch
-from django.http import JsonResponse
+from django.http import FileResponse, Http404, JsonResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -102,6 +103,17 @@ def results(request):
     else:
         groups = [(course.label, items) for course, items in by_course(dishes)]
     return render(request, "voti/results.html", {"groups": groups, "by_votes": by_votes, "empty": not dishes})
+
+
+@require_GET
+def choir(request):
+    """Il libretto dei canti: sta solo sul server, in data/coro.pdf."""
+    path = settings.DATA_DIR / "coro.pdf"
+    if not path.exists():
+        raise Http404
+    response = FileResponse(path.open("rb"), filename="Coro di Natale.pdf", content_type="application/pdf")
+    response["Cache-Control"] = "private, max-age=600"
+    return response
 
 
 def pin(request):

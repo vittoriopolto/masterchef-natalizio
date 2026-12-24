@@ -1,3 +1,6 @@
+import tempfile
+from pathlib import Path
+
 from django.core.cache import cache
 from django.test import TestCase, override_settings
 
@@ -94,6 +97,17 @@ class PinTests(TestCase):
         self.assertRedirects(self.client.get("/risultati"), "/entra/?next=%2Frisultati")
         self.assertContains(self.client.post("/entra/", {"pin": "boh"}), "PIN sbagliato")
         self.assertRedirects(self.client.post("/entra/", {"pin": " Nala ", "next": "/risultati"}), "/risultati")
+
+    def test_choir_needs_the_pin_and_opens_in_the_browser(self):
+        with tempfile.TemporaryDirectory() as folder, override_settings(DATA_DIR=Path(folder)):
+            self.assertRedirects(self.client.get("/coro"), "/entra/?next=%2Fcoro")
+            self.client.post("/entra/", {"pin": "nala"})
+            self.assertEqual(self.client.get("/coro").status_code, 404)
+            (Path(folder) / "coro.pdf").write_bytes(b"%PDF-1.7")
+            response = self.client.get("/coro")
+            self.assertEqual(b"".join(response.streaming_content), b"%PDF-1.7")
+            self.assertEqual(response["Content-Type"], "application/pdf")
+            self.assertTrue(response["Content-Disposition"].startswith("inline"))
 
     def test_never_leaves_the_site(self):
         response = self.client.post("/entra/", {"pin": "nala", "next": "https://example.com/"})
