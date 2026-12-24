@@ -108,6 +108,10 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 @media (min-width: 600px) { .scores { grid-template-columns: repeat(10, 1fr); } }
 
 /* ---------- Risultati ---------- */
+.order { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; padding: 6px; border-radius: 16px; background: var(--rosso-scuro); }
+.order a { display: grid; place-items: center; min-height: 48px; border-radius: 11px; font-weight: 700; text-decoration: none; }
+.order a[aria-current] { background: var(--oro); color: var(--inchiostro); }
+.results strong small { display: block; font-weight: 500; }
 .results li { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 12px 0; }
 .results li:last-child { border-bottom: 0; }
 .results .list, .results.list { margin-bottom: 0; }

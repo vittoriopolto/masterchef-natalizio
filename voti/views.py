@@ -91,10 +91,17 @@ def load_menu(request):
 
 @require_GET
 def results(request):
-    dishes = Dish.objects.annotate(average=Avg("votes__score")).prefetch_related(
+    dishes = Dish.objects.annotate(average=Avg("votes__score"), given=Count("votes")).prefetch_related(
         Prefetch("votes", Vote.objects.order_by("-score"))
     )
-    return render(request, "voti/results.html", {"menu": by_course(dishes), "empty": not dishes})
+    by_votes = request.GET.get("ordine") == "voti"
+    if by_votes:
+        # A pari media passa avanti chi ha più voti. Chi non ne ha resta in fondo.
+        ranking = sorted(dishes, key=lambda d: (-(d.average or 0), -d.given))
+        groups = [("Classifica", ranking)]
+    else:
+        groups = [(course.label, items) for course, items in by_course(dishes)]
+    return render(request, "voti/results.html", {"groups": groups, "by_votes": by_votes, "empty": not dishes})
 
 
 def pin(request):

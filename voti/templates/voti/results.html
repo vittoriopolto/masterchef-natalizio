@@ -3,13 +3,17 @@
 {% block body %}
 <main class="page">
   <header><h1>Risultati</h1><a class="btn" href="{% url 'home' %}">Vai ai voti</a></header>
+  <nav class="order" aria-label="Ordina i piatti">
+    <a href="{% url 'results' %}" {% if not by_votes %}aria-current="page"{% endif %}>Per menu</a>
+    <a href="{% url 'results' %}?ordine=voti" {% if by_votes %}aria-current="page"{% endif %}>Per voti</a>
+  </nav>
   <div id="live">
-  {% for course, dishes in menu %}{% if dishes %}
+  {% for title, dishes in groups %}{% if dishes %}
   <section class="sheet">
-    <h2>{{ course.label }}</h2>
+    <h2>{{ title }}</h2>
     <ul class="list results">
       {% for d in dishes %}
-      <li><strong>{{ d.name }}</strong>
+      <li><strong>{{ d.name }}{% if by_votes %}<small>{{ d.get_course_display }}</small>{% endif %}</strong>
         {% if d.average %}
         <span class="avg">{{ d.average|floatformat:"-2" }}<small>media</small></span>
         <p class="given" aria-label="Voti">{% for v in d.votes.all %}<b>{{ v.score }}</b>{% endfor %}</p>

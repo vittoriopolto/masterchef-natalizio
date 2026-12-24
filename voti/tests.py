@@ -70,6 +70,20 @@ class VoteTests(TestCase):
         self.assertContains(page, "8,33")
         self.assertContains(page, "<b>10</b><b>8</b><b>7</b>")
 
+    def test_results_by_menu_or_by_votes(self):
+        anna, bruno = (Voter.objects.create(name=n) for n in ("Anna", "Bruno"))
+        dishes = {"Pandoro": self.dish}
+        for course, name in (("antipasti", "Crostini"), ("primi", "Lasagne"), ("secondi", "Arrosto")):
+            dishes[name] = Dish.objects.create(course=course, name=name)
+        for name, voter, score in (("Pandoro", anna, 9), ("Lasagne", anna, 10), ("Lasagne", bruno, 8), ("Arrosto", bruno, 10)):
+            Vote.objects.create(dish=dishes[name], voter=voter, score=score)
+
+        def order(url):
+            return [d.name for _, group in self.client.get(url).context["groups"] for d in group]
+
+        self.assertEqual(order("/risultati"), ["Crostini", "Lasagne", "Arrosto", "Pandoro"])
+        self.assertEqual(order("/risultati?ordine=voti"), ["Arrosto", "Lasagne", "Pandoro", "Crostini"])
+
 
 @override_settings(MASTERCHEF_PIN="nala")
 class PinTests(TestCase):
