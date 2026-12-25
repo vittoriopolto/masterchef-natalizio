@@ -1,7 +1,7 @@
 """Legge i piatti e i nomi scritti in /carica_menu, uno per riga."""
 import re
 
-from .models import Course, Dish, Voter
+from .models import Course
 
 HEADINGS = [
     (r"antipast[oi]", Course.STARTER),
@@ -44,20 +44,20 @@ def update_rows(rows, prefix, data, limit):
             row.save(update_fields=["name"])
 
 
-def save_menu(data):
-    update_rows(Dish.objects.all(), "dish-", data, 120)
-    update_rows(Voter.objects.all(), "voter-", data, 30)
+def save_menu(poll, data):
+    update_rows(poll.dishes.all(), "dish-", data, 120)
+    update_rows(poll.voters.all(), "voter-", data, 30)
 
     # Chi ricarica lo stesso menu non si ritrova i piatti doppi.
-    known = {(d.course, d.name.casefold()) for d in Dish.objects.all()}
+    known = {(d.course, d.name.casefold()) for d in poll.dishes.all()}
     for start in Course:
         for course, name in parse_dishes(data.get(f"new-{start.value}", ""), start):
             if (course.value, name.casefold()) not in known:
                 known.add((course.value, name.casefold()))
-                Dish.objects.create(course=course.value, name=name)
+                poll.dishes.create(course=course.value, name=name)
 
-    names = {v.name.casefold() for v in Voter.objects.all()}
+    names = {v.name.casefold() for v in poll.voters.all()}
     for name in lines(data.get("new-voters", ""), 30):
         if name.casefold() not in names:
             names.add(name.casefold())
-            Voter.objects.create(name=name)
+            poll.voters.create(name=name)

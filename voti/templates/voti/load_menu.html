@@ -2,7 +2,7 @@
 {% block title %}Carica menu · Masterchef natalizio{% endblock %}
 {% block body %}
 <main class="page">
-  <header><h1>Carica menu</h1><a class="btn" href="{% url 'home' %}">Vai ai voti</a></header>
+  <header><h1>Carica menu<small>{{ request.poll.name }}</small></h1><a class="btn" href="{% url 'home' %}">Vai ai voti</a></header>
   {% for m in messages %}<p class="msg {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
   <form method="post" id="menu">{% csrf_token %}
     {% for course, dishes in menu %}
@@ -25,6 +25,7 @@
     </section>
     <div class="actions"><button class="btn big">Salva</button></div>
   </form>
+  <p class="foot">{% if request.poll.is_main %}<a href="{% url 'polls' %}">Nuova votazione con un altro menu</a>{% else %}<a href="{% url 'pin' %}">Hai un altro PIN?</a>{% endif %}</p>
 </main>
 <script>
 const form = document.getElementById("menu");

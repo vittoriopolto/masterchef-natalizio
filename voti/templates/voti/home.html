@@ -2,7 +2,7 @@
 {% block body %}
 <main class="page" id="app" data-vote="{% url 'vote' %}" data-menu="{% for d in dishes %}{{ d.pk }}:{{ d.name }}|{% endfor %}">
   <header class="top">
-    <h1>Masterchef natalizio</h1>
+    <h1>Masterchef natalizio<small>{{ request.poll.name }}</small></h1>
     {% if dishes %}
     <p class="count"><b><span id="voted">{{ voted }}</span>/{{ dishes|length }}</b><span>piatti votati</span></p>
     <div class="pips" id="pips" aria-hidden="true">{% for d in dishes %}<i></i>{% endfor %}</div>
@@ -28,6 +28,7 @@
   {% if not dishes %}
   <section class="sheet"><h2>Il menu sta arrivando</h2><p>I piatti da votare compaiono qui appena sono pronti.</p></section>
   {% endif %}
+  <p class="foot"><a href="{% url 'pin' %}">Hai un altro PIN?</a></p>
 </main>
 {% csrf_token %}
 <script type="module" src="{% static 'voti/home.js' %}"></script>

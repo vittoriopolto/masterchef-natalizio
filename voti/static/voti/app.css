@@ -71,6 +71,15 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .field textarea { display: block; min-height: 104px; line-height: 1.4; resize: vertical; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+h1 small { display: block; margin-top: 6px; font: 700 17px/1.2 var(--testo); color: var(--oro); overflow-wrap: anywhere; }
+.foot { margin: 6px 0 0; text-align: center; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; background: var(--rosso); border-radius: 12px; }
+.polls { margin-bottom: 0; }
+.polls li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; }
+.polls li:last-child { border-bottom: 0; }
+.polls strong { min-width: 150px; }
+.polls strong small { display: block; font-weight: 500; }
+
 /* ---------- Chi sei ---------- */
 .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px 10px; margin-bottom: 6px; }
 .names button {

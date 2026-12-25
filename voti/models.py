@@ -9,7 +9,25 @@ class Course(models.TextChoices):
     DESSERT = "dolci", "Dolci"
 
 
+class Poll(models.Model):
+    """Una votazione, con menu, nomi e voti suoi. Si apre con il suo PIN."""
+    name = models.CharField(max_length=40)
+    # Vuoto per la votazione principale, che usa il PIN scritto in .env.
+    pin = models.CharField(max_length=30, unique=True, blank=True)
+
+    class Meta:
+        ordering = ["pk"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def is_main(self):
+        return not self.pin
+
+
 class Dish(models.Model):
+    poll = models.ForeignKey(Poll, models.CASCADE, related_name="dishes")
     course = models.CharField(max_length=10, choices=Course.choices)
     name = models.CharField(max_length=120)
 
@@ -21,6 +39,7 @@ class Dish(models.Model):
 
 
 class Voter(models.Model):
+    poll = models.ForeignKey(Poll, models.CASCADE, related_name="voters")
     name = models.CharField(max_length=30)
 
     class Meta:
